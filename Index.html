@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ร้านเต็ง ปลาปล่อย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Prompt:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --jade:#0D4F3C;
+  --jade2:#0F6B50;
+  --jade3:#14876A;
+  --jade4:#1BA07E;
+  --amber:#C97A1A;
+  --amber2:#E8921F;
+  --amber3:#F5B84A;
+  --amber4:#FDD47A;
+  --river:#1A5C7A;
+  --river2:#1E7BA6;
+  --bg:#F5F9F7;
+  --bg2:#EEF5F2;
+  --white:#FFFFFF;
+  --text:#1A2B24;
+  --muted:#5A7268;
+  --border:rgba(0,0,0,0.07);
+  --gold-shine:linear-gradient(135deg,#C97A1A,#F5B84A,#C97A1A);
+}
+
+html{scroll-behavior:smooth;}
+body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+/* ─── WATER CANVAS ─── */
+#water-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.35;}
+
+/* ─── TOPBAR ─── */
+.topbar{
+  background:rgba(13,79,60,0.97);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  padding:0 36px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:500;
+  border-bottom:1px solid rgba(245,184,74,0.25);
+  height:66px;
+  box-shadow:0 2px 20px rgba(0,0,0,0.3);
+}
+.logo-wrap{display:flex;align-items:center;gap:14px;cursor:pointer;text-decoration:none;}
+.logo-anim{
+  width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(135deg,var(--amber3),var(--amber));
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;
+  position:relative;
+  box-shadow:0 0 0 0 rgba(245,184,74,0.5);
+  animation:pulse-logo 3s ease-in-out infinite;
+}
+.logo-anim::after{
+  content:'';position:absolute;inset:-3px;border-radius:50%;
+  border:2px solid rgba(245,184,74,0.4);
+  animation:ring-pulse 3s ease-in-out infinite;
+}
+@keyframes ring-pulse{0%,100%{transform:scale(1);opacity:0.6;}50%{transform:scale(1.15);opacity:0;}}
+@keyframes pulse-logo{0%,100%{box-shadow:0 0 0 0 rgba(245,184,74,0.4);}50%{box-shadow:0 0 0 12px rgba(245,184,74,0);}}
+.logo-text{color:var(--amber3);font-family:'Prompt',sans-serif;font-size:17px;font-weight:700;letter-spacing:0.3px;}
+.logo-sub{color:rgba(255,255,255,0.4);font-size:11px;margin-top:1px;}
+
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nav-a{
+  color:rgba(255,255,255,0.7);font-size:14px;padding:8px 16px;border-radius:10px;
+  background:none;border:none;cursor:pointer;font-family:'Sarabun',sans-serif;
+  transition:all 0.2s;text-decoration:none;position:relative;overflow:hidden;
+}
+.nav-a::before{content:'';position:absolute;bottom:0;left:50%;right:50%;height:2px;background:var(--amber3);transition:all 0.2s;}
+.nav-a:hover{color:#fff;}
+.nav-a:hover::before{left:16px;right:16px;}
+
+.lang-switcher{display:flex;gap:4px;margin-left:12px;}
+.lang-btn{
+  padding:5px 12px;border-radius:20px;
+  border:1px solid rgba(255,255,255,0.2);
+  background:transparent;cursor:pointer;
+  font-size:12px;color:rgba(255,255,255,0.6);
+  transition:all 0.2s;font-family:'Sarabun',sans-serif;
+}
+.lang-btn.active{background:var(--amber3);color:var(--jade);border-color:var(--amber3);font-weight:700;}
+.lang-btn:hover:not(.active){background:rgba(255,255,255,0.1);color:#fff;}
+
+/* ─── TICKER ─── */
+.ticker{
+  background:var(--jade);
+  padding:10px 0;overflow:hidden;white-space:nowrap;
+  border-bottom:2px solid rgba(245,184,74,0.3);
+}
+.ticker-track{display:inline-flex;animation:ticker 25s linear infinite;}
+.ticker-item{display:inline-flex;align-items:center;gap:10px;color:rgba(255,255,255,0.8);font-size:13px;padding:0 36px;}
+.ticker-dot{width:5px;height:5px;border-radius:50%;background:var(--amber3);flex-shrink:0;box-shadow:0 0 6px var(--amber3);}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(165deg,#071E17 0%,#0D3B2C 40%,#0F4D3A 70%,#0A3A4F 100%);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+
+/* lotus petals BG */
+.hero-lotus{
+  position:absolute;right:-120px;top:10%;
+  width:500px;height:500px;opacity:0.04;
+  background:radial-gradient(ellipse,var(--amber3) 0%,transparent 70%);
+  border-radius:50%;
+  animation:lotus-glow 6s ease-in-out infinite;
+}
+@keyframes lotus-glow{0%,100%{transform:scale(1);opacity:0.04;}50%{transform:scale(1.1);opacity:0.07;}}
+
+.fish-swim{position:absolute;font-size:26px;animation:swim linear infinite;opacity:0;}
+@keyframes swim{
+  0%{transform:translateX(-100px) translateY(0) scaleX(1);opacity:0;}
+  5%{opacity:0.3;}
+  95%{opacity:0.3;}
+  100%{transform:translateX(calc(100vw + 100px)) translateY(var(--dy)) scaleX(1);opacity:0;}
+}
+
+.water-ring{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(245,184,74,0.12);
+  animation:ring-expand 5s ease-out infinite;
+}
+@keyframes ring-expand{0%{transform:scale(0.3);opacity:0.8;}100%{transform:scale(2.5);opacity:0;}}
+
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:780px;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(197,121,26,0.18);
+  border:1px solid rgba(245,184,74,0.4);
+  color:var(--amber4);
+  font-size:13px;font-weight:600;
+  padding:7px 20px;border-radius:100px;
+  margin-bottom:24px;
+  animation:fadeDown 0.7s ease both;
+}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--amber3);animation:blink 2s ease infinite;box-shadow:0 0 8px var(--amber3);}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 8px var(--amber3);}50%{opacity:0.3;box-shadow:none;}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+
+.hero-title{
+  font-family:'Prompt',sans-serif;
+  font-size:clamp(42px,7.5vw,78px);
+  font-weight:800;color:#fff;
+  line-height:1.0;
+  margin-bottom:12px;
+  animation:fadeUp 0.8s 0.1s ease both;
+  letter-spacing:-1px;
+}
+.hero-title .gold{
+  background:linear-gradient(135deg,var(--amber4),var(--amber3),var(--amber2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{font-size:clamp(17px,2.5vw,21px);color:rgba(255,255,255,0.75);margin-bottom:8px;animation:fadeUp 0.8s 0.2s ease both;line-height:1.5;}
+.hero-tagline{font-size:14px;color:rgba(255,255,255,0.4);margin-bottom:40px;animation:fadeUp 0.8s 0.3s ease both;letter-spacing:1px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.8s 0.4s ease both;}
+.btn-gold{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--amber3),var(--amber2));
+  color:var(--jade);padding:14px 30px;border-radius:100px;
+  font-size:15px;font-weight:700;border:none;cursor:pointer;
+  font-family:'Sarabun',sans-serif;
+  transition:all 0.2s;
+  box-shadow:0 6px 24px rgba(197,121,26,0.45);
+  position:relative;overflow:hidden;
+}
+.btn-gold::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);opacity:0;transition:opacity 0.2s;}
+.btn-gold:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 36px rgba(197,121,26,0.55);}
+.btn-gold:hover::after{opacity:1;}
+.btn-gold:active{transform:translateY(-1px) scale(1.01);}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.22);
+  color:#fff;padding:14px 30px;border-radius:100px;
+  font-size:15px;cursor:pointer;font-family:'Sarabun',sans-serif;
+  transition:all 0.2s;backdrop-filter:blur(6px);
+  text-decoration:none;
+}
+.btn-ghost:hover{background:rgba(255,255,255,0.14);border-color:rgba(245,184,74,0.5);color:var(--amber4);}
+
+.scroll-cue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;text-align:center;color:rgba(255,255,255,0.35);font-size:12px;animation:fadeUp 1.2s 1.2s ease both;}
+.scroll-arr{width:22px;height:22px;border-right:2px solid rgba(245,184,74,0.4);border-bottom:2px solid rgba(245,184,74,0.4);transform:rotate(45deg);margin:8px auto 0;animation:bounce 1.8s ease infinite;}
+@keyframes bounce{0%,100%{transform:rotate(45deg) translateY(0);}50%{transform:rotate(45deg) translateY(8px);}}
+
+/* hero wave */
+.hero-waves{position:absolute;bottom:0;left:0;width:100%;overflow:hidden;line-height:0;}
+.hero-waves svg{display:block;width:100%;}
+
+/* ─── STATS STRIP ─── */
+.stats-strip{background:linear-gradient(135deg,var(--jade),var(--jade2));padding:0;display:flex;align-items:stretch;}
+.stat-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 16px;border-right:1px solid rgba(255,255,255,0.12);
+  transition:background 0.2s;cursor:default;position:relative;overflow:hidden;
+}
+.stat-item::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background 0.2s;}
+.stat-item:last-child{border-right:none;}
+.stat-item:hover::before{background:rgba(255,255,255,0.07);}
+.stat-num{font-family:'Prompt',sans-serif;font-size:28px;font-weight:800;color:var(--amber3);line-height:1;}
+.stat-label{font-size:12px;color:rgba(255,255,255,0.65);margin-top:5px;font-weight:500;}
+
+/* ─── SECTION ─── */
+.section{padding:80px 24px;max-width:1000px;margin:0 auto;position:relative;}
+.sec-eyebrow{font-size:12px;font-weight:700;color:var(--jade3);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.sec-eyebrow::before{content:'';width:24px;height:2px;background:var(--jade3);border-radius:2px;}
+.sec-title{font-family:'Prompt',sans-serif;font-size:clamp(26px,4vw,40px);font-weight:700;color:var(--jade);margin-bottom:12px;line-height:1.15;}
+.sec-desc{font-size:16px;color:var(--muted);max-width:560px;line-height:1.75;}
+
+/* ─── SERVICES ─── */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:40px;}
+.svc-card{
+  background:var(--white);border-radius:22px;padding:30px 24px;
+  border:1px solid var(--border);
+  position:relative;overflow:hidden;
+  transition:transform 0.3s,box-shadow 0.3s;
+  cursor:default;
+}
+.svc-card::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,0.15),transparent 60%);
+  opacity:0;transition:opacity 0.3s;pointer-events:none;
+}
+.svc-card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(13,79,60,0.14);}
+.svc-card:hover::after{opacity:1;}
+.svc-top{position:absolute;top:0;left:0;right:0;height:4px;border-radius:22px 22px 0 0;}
+.svc-icon{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:18px;}
+.svc-name{font-family:'Prompt',sans-serif;font-size:17px;font-weight:700;color:var(--jade);margin-bottom:8px;}
+.svc-desc{font-size:14px;color:var(--muted);line-height:1.6;}
+.svc-tag{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px;letter-spacing:0.5px;}
+
+.c-gold .svc-top{background:linear-gradient(90deg,var(--amber3),var(--amber2));}
+.c-gold .svc-icon{background:#FEF3DC;}
+.c-gold .svc-tag{background:#FEF3DC;color:#8A5000;}
+.c-jade .svc-top{background:linear-gradient(90deg,var(--jade3),var(--jade2));}
+.c-jade .svc-icon{background:#E0F4EE;}
+.c-jade .svc-tag{background:#E0F4EE;color:var(--jade);}
+.c-river .svc-top{background:linear-gradient(90deg,var(--river2),var(--river));}
+.c-river .svc-icon{background:#E0EEF7;}
+.c-river .svc-tag{background:#E0EEF7;color:var(--river);}
+.c-earth .svc-top{background:linear-gradient(90deg,#8B6914,#6B4F10);}
+.c-earth .svc-icon{background:#F5EDD9;}
+.c-earth .svc-tag{background:#F5EDD9;color:#6B4F10;}
+
+/* ─── WHY US ─── */
+.why-wrap{background:linear-gradient(160deg,#071E17 0%,#0D3B2C 60%,#0A3040 100%);padding:80px 24px;position:relative;overflow:hidden;}
+.why-inner{max-width:1000px;margin:0 auto;position:relative;z-index:1;}
+.why-orb{position:absolute;border-radius:50%;pointer-events:none;}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:40px;}
+.why-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:18px;padding:26px 22px;
+  transition:all 0.25s;position:relative;overflow:hidden;
+}
+.why-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:transparent;transition:background 0.25s;}
+.why-card:hover{background:rgba(255,255,255,0.09);border-color:rgba(245,184,74,0.25);transform:translateY(-4px);}
+.why-card:hover::before{background:linear-gradient(90deg,var(--amber3),transparent);}
+.why-icon{font-size:30px;margin-bottom:14px;}
+.why-title{font-family:'Prompt',sans-serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:8px;}
+.why-desc{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6;}
+
+/* ─── HOW ─── */
+.how-track{display:flex;gap:0;margin-top:44px;position:relative;}
+.how-track::before{
+  content:'';position:absolute;top:28px;left:28px;right:28px;height:2px;
+  background:linear-gradient(90deg,var(--jade3),var(--amber3));z-index:0;
+}
+.how-step{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 10px;position:relative;z-index:1;}
+.step-bubble{
+  width:58px;height:58px;border-radius:50%;
+  background:var(--jade);border:3px solid var(--amber3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Prompt',sans-serif;font-size:22px;font-weight:800;color:var(--amber3);
+  margin-bottom:16px;box-shadow:0 0 0 8px rgba(197,121,26,0.08);
+  transition:all 0.25s;
+}
+.how-step:hover .step-bubble{box-shadow:0 0 0 14px rgba(197,121,26,0.12);transform:scale(1.1);}
+.step-icon{font-size:20px;margin-bottom:10px;}
+.step-title{font-size:15px;font-weight:700;color:var(--jade);margin-bottom:8px;}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.55;}
+
+/* ─── CONTACT ─── */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;}
+
+/* ─── CONTACT CARD ─── */
+.contact-card{background:var(--white);border-radius:22px;overflow:hidden;border:1px solid var(--border);box-shadow:0 6px 32px rgba(13,79,60,0.07);}
+.contact-head{background:linear-gradient(135deg,var(--jade),var(--jade2));padding:24px 26px;}
+.contact-head-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,184,74,0.18);border:1px solid rgba(245,184,74,0.35);color:var(--amber4);font-size:11px;font-weight:700;padding:3px 12px;border-radius:100px;margin-bottom:12px;letter-spacing:0.5px;}
+.contact-head-title{color:#fff;font-family:'Prompt',sans-serif;font-size:19px;font-weight:700;margin-bottom:4px;}
+.contact-head-sub{color:rgba(255,255,255,0.5);font-size:13px;}
+.crows{padding:6px 0;}
+.crow{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid var(--bg2);transition:background 0.15s;}
+.crow:last-child{border-bottom:none;}
+.crow:hover{background:var(--bg);}
+.crow-icon{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--jade3),var(--jade2));display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;color:#fff;}
+.crow-label{color:var(--muted);font-size:12px;width:90px;flex-shrink:0;}
+
+/* ─── CLICKABLE PHONE/LINE ─── */
+.crow-val{color:var(--jade);font-weight:700;font-size:14px;}
+.crow-val a{
+  color:var(--jade);text-decoration:none;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:8px;
+  border:1.5px solid transparent;
+  transition:all 0.2s;
+}
+.crow-val a.phone-link{color:var(--jade2);}
+.crow-val a.phone-link:hover{
+  background:var(--jade2);color:#fff;
+  border-color:var(--jade2);
+  box-shadow:0 4px 12px rgba(15,107,80,0.35);
+  transform:translateY(-1px);
+}
+.crow-val a.line-link{color:#06C755;}
+.crow-val a.line-link:hover{
+  background:#06C755;color:#fff;
+  border-color:#06C755;
+  box-shadow:0 4px 12px rgba(6,199,85,0.35);
+  transform:translateY(-1px);
+}
+
+/* Phone call button ripple effect */
+.call-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 20px;border-radius:100px;
+  font-size:14px;font-weight:700;border:none;cursor:pointer;
+  font-family:'Sarabun',sans-serif;
+  text-decoration:none;transition:all 0.2s;
+  position:relative;overflow:hidden;
+}
+.call-btn::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(255,255,255,0.25);border-radius:inherit;
+  transform:scale(0);opacity:0;transition:all 0.4s;
+}
+.call-btn:active::after{transform:scale(2);opacity:0;transition:none;}
+.call-btn-green{background:var(--jade2);color:#fff;box-shadow:0 4px 16px rgba(15,107,80,0.3);}
+.call-btn-green:hover{background:var(--jade3);box-shadow:0 8px 24px rgba(15,107,80,0.4);transform:translateY(-2px);}
+.call-btn-line{background:#06C755;color:#fff;box-shadow:0 4px 16px rgba(6,199,85,0.3);}
+.call-btn-line:hover{background:#04A244;box-shadow:0 8px 24px rgba(6,199,85,0.4);transform:translateY(-2px);}
+
+/* ─── CONTACT BUTTONS SECTION ─── */
+.contact-actions{padding:20px 24px;background:var(--bg);border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px;}
+.contact-action-row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.contact-action-info{display:flex;flex-direction:column;}
+.contact-action-label{font-size:12px;color:var(--muted);}
+.contact-action-num{font-size:16px;font-weight:700;color:var(--jade);}
+
+/* LINE CARD */
+.line-card{
+  background:linear-gradient(160deg,#07713B 0%,#06C755 100%);
+  border-radius:22px;padding:32px;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;color:#fff;gap:14px;
+  box-shadow:0 8px 40px rgba(6,199,85,0.35);
+  position:relative;overflow:hidden;
+}
+.line-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.07);}
+.line-logo{font-size:52px;position:relative;z-index:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.2));}
+.line-title{font-family:'Prompt',sans-serif;font-size:20px;font-weight:700;position:relative;z-index:1;}
+.line-sub{font-size:13px;opacity:0.85;line-height:1.65;position:relative;z-index:1;max-width:260px;}
+.line-ids{
+  background:rgba(0,0,0,0.15);border-radius:14px;padding:14px 24px;
+  font-size:14px;font-weight:700;letter-spacing:0.5px;position:relative;z-index:1;width:100%;
+}
+.line-id-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.line-id-row+.line-id-row{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.15);}
+.line-copy-btn{
+  background:rgba(255,255,255,0.2);border:none;border-radius:8px;
+  color:#fff;font-size:11px;padding:4px 10px;cursor:pointer;font-family:'Sarabun',sans-serif;
+  transition:background 0.15s;white-space:nowrap;
+}
+.line-copy-btn:hover{background:rgba(255,255,255,0.35);}
+.line-btns{display:flex;flex-direction:column;gap:10px;width:100%;position:relative;z-index:1;}
+.line-btn-main{
+  background:#fff;color:#06C755;
+  padding:13px 24px;border-radius:100px;
+  font-weight:700;font-size:15px;border:none;cursor:pointer;
+  font-family:'Sarabun',sans-serif;
+  transition:all 0.2s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.15);
+  text-decoration:none;
+}
+.line-btn-main:hover{transform:scale(1.03);box-shadow:0 8px 24px rgba(0,0,0,0.2);}
+
+/* ─── ONLINE SERVICE ─── */
+.online-wrap{background:linear-gradient(155deg,#071E17 0%,#0D3B2C 50%,#071625 100%);padding:80px 24px;position:relative;overflow:hidden;}
+.online-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:52px;align-items:center;position:relative;z-index:1;}
+.online-text .sec-eyebrow{color:var(--amber3);}
+.online-text .sec-eyebrow::before{background:var(--amber3);}
+.online-text .sec-title{color:#fff;}
+.online-text .sec-desc{color:rgba(255,255,255,0.55);}
+.online-steps{display:flex;flex-direction:column;gap:14px;margin-top:28px;}
+.online-step{display:flex;align-items:flex-start;gap:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px 18px;transition:all 0.2s;}
+.online-step:hover{background:rgba(245,184,74,0.08);border-color:rgba(245,184,74,0.2);}
+.online-num{width:30px;height:30px;border-radius:9px;background:var(--amber3);color:var(--jade);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.online-step-text{font-size:14px;color:rgba(255,255,255,0.8);line-height:1.55;}
+
+/* Phone mockup */
+.phone-mock{
+  background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:36px;padding:18px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.phone-notch{width:80px;height:18px;background:rgba(0,0,0,0.4);border-radius:9px;margin:0 auto 16px;}
+.line-header{background:rgba(6,199,85,0.15);padding:10px 14px;border-radius:12px;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.chat-msgs{display:flex;flex-direction:column;gap:10px;}
+.msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.45;}
+.msg-left{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.85);border-radius:4px 14px 14px 14px;align-self:flex-start;}
+.msg-right{background:var(--amber3);color:var(--jade);border-radius:14px 4px 14px 14px;align-self:flex-end;font-weight:700;}
+.chat-media{background:rgba(255,255,255,0.07);border-radius:12px;padding:12px;text-align:center;color:rgba(255,255,255,0.65);font-size:12px;margin-top:4px;border:1px solid rgba(245,184,74,0.15);}
+
+/* ─── GALLERY ─── */
+.gal-outer{background:var(--bg2);padding:80px 24px;}
+.gal-inner{max-width:1000px;margin:0 auto;}
+.gal-mosaic{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:220px 220px;gap:12px;margin-top:40px;}
+.gal-item{border-radius:18px;overflow:hidden;position:relative;cursor:pointer;}
+.gal-item:first-child{grid-column:1/2;grid-row:1/3;}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
+.gal-item:hover img{transform:scale(1.08);}
+.gal-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,79,60,0.8),transparent);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:16px;}
+.gal-item:hover .gal-overlay{opacity:1;}
+.gal-overlay-text{color:#fff;font-size:13px;font-weight:700;}
+
+/* ─── OWNER ─── */
+.owner-section{padding:80px 24px;}
+.owner-inner{max-width:1000px;margin:0 auto;}
+.owner-card{background:var(--white);border-radius:26px;overflow:hidden;border:1px solid var(--border);box-shadow:0 10px 50px rgba(13,79,60,0.1);display:grid;grid-template-columns:320px 1fr;}
+.owner-img-wrap{background:linear-gradient(180deg,var(--jade) 0%,var(--jade2) 100%);position:relative;overflow:hidden;}
+.owner-img-wrap img{width:100%;height:100%;object-fit:cover;opacity:0.85;mix-blend-mode:luminosity;}
+.owner-img-overlay{position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,var(--white));}
+.owner-body{padding:44px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px;}
+.owner-badge{display:inline-flex;align-items:center;gap:6px;background:#E8F5F0;color:var(--jade2);font-size:12px;font-weight:700;padding:4px 14px;border-radius:100px;width:fit-content;}
+.owner-name{font-family:'Prompt',sans-serif;font-size:28px;font-weight:800;color:var(--jade);}
+.owner-role{font-size:14px;color:var(--muted);font-weight:500;}
+.owner-text{font-size:15px;color:#445;line-height:1.85;}
+.owner-stats{display:flex;gap:28px;margin-top:4px;padding-top:18px;border-top:1px solid var(--border);}
+.o-stat-num{font-family:'Prompt',sans-serif;font-size:24px;font-weight:800;color:var(--jade2);}
+.o-stat-label{font-size:12px;color:var(--muted);}
+
+/* ─── POPUP ─── */
+.popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.65);backdrop-filter:blur(8px);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.popup-overlay.open{opacity:1;pointer-events:all;}
+.popup-box{background:#fff;border-radius:26px;padding:38px 34px;max-width:450px;width:calc(100% - 32px);position:relative;transform:scale(0.94) translateY(10px);transition:all 0.3s;box-shadow:0 40px 100px rgba(0,0,0,0.3);}
+.popup-overlay.open .popup-box{transform:scale(1) translateY(0);}
+.popup-close{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;border:none;background:var(--bg2);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background 0.15s;}
+.popup-close:hover{background:#ddd;}
+.popup-title{font-family:'Prompt',sans-serif;font-size:21px;font-weight:800;color:var(--jade);margin-bottom:4px;}
+.popup-sub{font-size:14px;color:var(--muted);margin-bottom:22px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
+.form-group label{font-size:13px;font-weight:700;color:var(--jade);}
+.form-group input,.form-group select,.form-group textarea{padding:11px 14px;border-radius:12px;border:1.5px solid #E5E5E5;font-size:14px;font-family:'Sarabun',sans-serif;outline:none;transition:border-color 0.15s;background:#FAFAFA;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--jade3);background:#fff;box-shadow:0 0 0 3px rgba(20,135,106,0.12);}
+.form-group textarea{resize:none;height:80px;}
+.popup-fish-types{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+.fish-type-btn{padding:7px 16px;border-radius:100px;border:1.5px solid #DDD;background:#FAFAFA;font-size:13px;cursor:pointer;font-family:'Sarabun',sans-serif;transition:all 0.15s;}
+.fish-type-btn.sel{border-color:var(--jade3);background:#E8F5EE;color:var(--jade);font-weight:700;}
+.btn-submit{width:100%;padding:14px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--jade3),var(--jade2));color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;transition:all 0.2s;margin-top:6px;box-shadow:0 4px 16px rgba(20,135,106,0.3);}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(20,135,106,0.4);}
+
+/* ─── FOOTER ─── */
+.footer{background:linear-gradient(160deg,#071E17 0%,#0D3B2C 100%);padding:52px 24px 28px;color:#fff;}
+.footer-inner{max-width:1000px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.footer-logo{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.footer-brand-desc{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.75;}
+.footer-col-title{font-size:12px;font-weight:700;color:var(--amber3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px;}
+.footer-link{display:block;font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:9px;text-decoration:none;cursor:pointer;transition:color 0.15s;}
+.footer-link:hover{color:var(--amber4);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:24px;font-size:12px;color:rgba(255,255,255,0.25);}
+
+/* ─── FAB ─── */
+.fab{position:fixed;bottom:28px;right:28px;z-index:400;display:flex;flex-direction:column;gap:10px;align-items:flex-end;}
+.fab-main{width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,var(--amber3),var(--amber2));display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 6px 28px rgba(197,121,26,0.5);transition:all 0.25s;}
+.fab-main:hover{transform:scale(1.12);box-shadow:0 10px 36px rgba(197,121,26,0.6);}
+.fab-items{display:flex;flex-direction:column;gap:8px;align-items:flex-end;opacity:0;pointer-events:none;transform:translateY(12px);transition:all 0.25s;}
+.fab-items.show{opacity:1;pointer-events:all;transform:translateY(0);}
+.fab-item{display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;border-radius:100px;padding:11px 18px;box-shadow:0 4px 22px rgba(0,0,0,0.14);font-size:14px;font-weight:700;color:var(--jade);border:none;font-family:'Sarabun',sans-serif;white-space:nowrap;transition:all 0.2s;text-decoration:none;}
+.fab-item:hover{transform:scale(1.04);box-shadow:0 8px 30px rgba(0,0,0,0.18);}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:108px;right:28px;z-index:600;background:var(--jade);color:#fff;padding:13px 22px;border-radius:14px;font-size:14px;box-shadow:0 8px 32px rgba(0,0,0,0.2);border-left:4px solid var(--amber3);transform:translateX(130px);opacity:0;transition:all 0.35s;}
+.toast.show{transform:translateX(0);opacity:1;}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  .how-track{flex-direction:column;gap:18px;}
+  .how-track::before{display:none;}
+  .online-inner{grid-template-columns:1fr;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .owner-card{grid-template-columns:1fr;}
+  .owner-img-wrap{height:240px;}
+  .owner-img-overlay{background:linear-gradient(to top,var(--white) 0%,transparent 60%);}
+  .footer-top{grid-template-columns:1fr;}
+  .gal-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .gal-item:first-child{grid-column:1/3;grid-row:auto;}
+  .stats-strip{display:grid;grid-template-columns:1fr 1fr;}
+  .stat-item:nth-child(2){border-right:none;}
+  .stat-item:nth-child(3){border-right:1px solid rgba(255,255,255,0.12);}
+  .form-row{grid-template-columns:1fr;}
+  .topbar{padding:0 18px;}
+  .nav-links{display:none;}
+  .fab{bottom:20px;right:16px;}
+}
+@media(max-width:480px){
+  .hero-btns{flex-direction:column;align-items:center;}
+  .gal-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,160px);}
+  .gal-item:first-child{grid-column:1/3;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a class="logo-wrap" href="#home">
+    <div class="logo-anim">🐟</div>
+    <div>
+      <div class="logo-text" id="logo-name">ร้านเต็ง ปลาปล่อย</div>
+      <div class="logo-sub" id="logo-sub">Bangkok · Thailand</div>
+    </div>
+  </a>
+  <nav class="nav-links">
+    <a class="nav-a" href="#services" id="n1">บริการ</a>
+    <a class="nav-a" href="#how" id="n2">วิธีสั่ง</a>
+    <a class="nav-a" href="#gallery" id="n3">ภาพกิจกรรม</a>
+    <a class="nav-a" href="#contact" id="n4">ติดต่อ</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('th',this)">ไทย</button>
+      <button class="lang-btn" onclick="setLang('en',this)">EN</button>
+      <button class="lang-btn" onclick="setLang('zh',this)">中</button>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="ticker-track">
+    <span class="ticker-item"><span class="ticker-dot"></span><span id="tk1">เปิดทุกวัน 05:30–18:00</span></span>
+    <span class="ticker-item"><span class="ticker-dot"></span><span id="tk2">📞 063-125-5545 / 091-010-9620</span></span>
+    <span class="ticker-item"><span class="ticker-dot"></span><span id="tk3">🚚 จัดส่งทั่วประเทศ</span></span>
+    <span class="ticker-item"><span class="ticker-dot"></span><span id="tk4">📸 มีภาพและคลิปยืนยันทุกครั้ง</span></span>
+    <span class="ticker-item"><span class="ticker-dot"></span><span id="tk5">🙏 มีพระสงฆ์สวดมนต์อวยพรในพิธี</span></span>
+    <span class="ticker-item"><span class="ticker-dot"></span><span id="tk1b">เปิดทุกวัน 05:30–18:00</span></span>
+    <span class="ticker-item"><span class="ticker-dot"></span><span id="tk2b">📞 063-125-5545 / 091-010-9620</span></span>
+    <span class="ticker-item"><span class="ticker-dot"></span><span id="tk3b">🚚 จัดส่งทั่วประเทศ</span></span>
+    <span class="ticker-item"><span class="ticker-dot"></span><span id="tk4b">📸 มีภาพและคลิปยืนยันทุกครั้ง</span></span>
+    <span class="ticker-item"><span class="ticker-dot"></span><span id="tk5b">🙏 มีพระสงฆ์สวดมนต์อวยพรในพิธี</span></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-lotus"></div>
+  
+  <!-- swimming fish -->
+  <div class="fish-swim" style="top:55%;animation-duration:16s;animation-delay:1s;--dy:-20px;">🐟</div>
+  <div class="fish-swim" style="top:30%;animation-duration:22s;animation-delay:7s;font-size:18px;--dy:15px;">🐠</div>
+  <div class="fish-swim" style="top:75%;animation-duration:28s;animation-delay:13s;font-size:32px;--dy:-30px;">🐡</div>
+  <div class="fish-swim" style="top:45%;animation-duration:19s;animation-delay:4s;font-size:20px;--dy:25px;">🐟</div>
+
+  <!-- water rings -->
+  <div class="water-ring" style="width:360px;height:360px;top:25%;left:12%;animation-delay:0s;animation-duration:6s;"></div>
+  <div class="water-ring" style="width:280px;height:280px;top:60%;right:10%;animation-delay:2.5s;animation-duration:7s;"></div>
+  <div class="water-ring" style="width:200px;height:200px;top:40%;left:55%;animation-delay:4s;animation-duration:5s;"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span id="hero-badge">🙏 ทำบุญ · ปล่อยปลา · ออนไลน์</span>
+    </div>
+    <h1 class="hero-title">ร้าน<span class="gold">เต็ง</span><br>ปลาปล่อย</h1>
+    <p class="hero-sub" id="hero-sub">ขอเป็นสะพานบุญส่งต่อปลาหน้าเขียง</p>
+    <p class="hero-tagline" id="hero-tagline">บริการจัดส่งทั่วประเทศ · ฝากปล่อยออนไลน์ · มีพระสงฆ์สวดมนต์</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="openPopup()"><span id="cta1">🐟 จองปล่อยปลาเลย</span></button>
+      <a href="#how" class="btn-ghost"><span id="cta2">📱 ฝากปล่อยออนไลน์</span></a>
+    </div>
+  </div>
+
+  <div class="hero-waves">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C360,85 1080,0 1440,50 L1440,90 L0,90 Z" fill="#F5F9F7"/>
+    </svg>
+  </div>
+
+  <div class="scroll-cue">
+    <div id="scroll-hint">เลื่อนดูเพิ่มเติม</div>
+    <div class="scroll-arr"></div>
+  </div>
+</div>
+
+
+
+<!-- SERVICES -->
+<div style="background:#fff;" id="services">
+  <div class="section">
+    <div class="reveal">
+      <div class="sec-eyebrow" id="svc-label">บริการของเรา</div>
+      <h2 class="sec-title" id="svc-title">ทุกสิ่งที่คุณต้องการ<br>เพื่อการทำบุญปล่อยปลา</h2>
+      <p class="sec-desc" id="svc-desc">บริการครบวงจร ส่งถึงมือ มีหลักฐานยืนยัน ทำบุญได้จากทุกที่ในโลก</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card c-gold reveal reveal-delay-1">
+        <div class="svc-top"></div>
+        <div class="svc-icon">🐟</div>
+        <div class="svc-name" id="s1">ขายปลาปล่อย</div>
+        <div class="svc-desc" id="s1d">ปลาสดใหม่ คัดเกรดพิเศษ มีชีวิตสมบูรณ์ พร้อมปล่อยในแม่น้ำ</div>
+        <span class="svc-tag" id="stag1">หลากหลายสายพันธุ์</span>
+      </div>
+      <div class="svc-card c-jade reveal reveal-delay-2">
+        <div class="svc-top"></div>
+        <div class="svc-icon">🚚</div>
+        <div class="svc-name" id="s2">จัดส่งทั่วประเทศ</div>
+        <div class="svc-desc" id="s2d">บรรจุพิเศษรักษาชีวิตปลา ส่งได้ทุกจังหวัดทั่วไทย ปลอดภัย 100%</div>
+        <span class="svc-tag" id="stag2">ฟรีค่าจัดส่ง</span>
+      </div>
+      <div class="svc-card c-river reveal reveal-delay-3">
+        <div class="svc-top"></div>
+        <div class="svc-icon">📱</div>
+        <div class="svc-name" id="s3">ฝากปล่อยออนไลน์</div>
+        <div class="svc-desc" id="s3d">ไม่ต้องเดินทาง ให้เราปล่อยแทน รับภาพ + คลิปวิดีโอทันที</div>
+        <span class="svc-tag" id="stag3">ทำบุญได้ทั่วโลก</span>
+      </div>
+      <div class="svc-card c-earth reveal reveal-delay-1">
+        <div class="svc-top"></div>
+        <div class="svc-icon">🙏</div>
+        <div class="svc-name" id="s4">พิธีสวดมนต์</div>
+        <div class="svc-desc" id="s4d">นิมนต์พระสงฆ์สวดมนต์อวยพร เพิ่มบุญกุศลในทุกพิธีปล่อยปลา</div>
+        <span class="svc-tag" id="stag4">ครบพิธีกรรม</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<div class="why-wrap">
+  <div class="why-orb" style="width:500px;height:500px;top:-150px;left:-100px;background:radial-gradient(circle,rgba(197,121,26,0.06),transparent 70%);"></div>
+  <div class="why-orb" style="width:400px;height:400px;bottom:-100px;right:-50px;background:radial-gradient(circle,rgba(20,135,106,0.08),transparent 70%);"></div>
+  <div class="why-inner">
+    <div class="reveal">
+      <div class="sec-eyebrow" style="color:var(--amber3);" id="feat-label"><span style="background:var(--amber3);width:24px;height:2px;border-radius:2px;display:inline-block;"></span>ทำไมต้องเลือกเรา</div>
+      <h2 class="sec-title" style="color:#fff;" id="feat-title">จุดเด่น</h2>
+      <p class="sec-desc" style="color:rgba(255,255,255,0.55);" id="feat-desc">ไว้วางใจได้ บริการครบ พร้อมดูแลทุกขั้นตอนด้วยความซื่อสัตย์</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1"><div class="why-icon">✅</div><div class="why-title" id="f1">ส่งทั่วไทย 77 จังหวัด</div><div class="why-desc" id="f1d">ครอบคลุมทุกจังหวัด บรรจุพิเศษให้ปลามีชีวิตถึงปลายทาง</div></div>
+      <div class="why-card reveal reveal-delay-2"><div class="why-icon">📸</div><div class="why-title" id="f2">มีหลักฐานทุกครั้ง</div><div class="why-desc" id="f2d">ส่งภาพและคลิปวิดีโอยืนยันการปล่อยผ่าน Line ทันที ไม่ต้องลุ้น</div></div>
+      <div class="why-card reveal reveal-delay-3"><div class="why-icon">🌊</div><div class="why-title" id="f3">แม่น้ำแหล่งน้ำจริง</div><div class="why-desc" id="f3d">ปล่อยในแหล่งน้ำธรรมชาติ ไม่ใช่บ่อเทียม ปลาได้อยู่ในธรรมชาติจริง</div></div>
+      <div class="why-card reveal reveal-delay-1"><div class="why-icon">⏰</div><div class="why-title" id="f4">เปิดทุกวัน ไม่มีวันหยุด</div><div class="why-desc" id="f4d">05:30–18:00 พร้อมให้บริการ 365 วัน รวมวันหยุดราชการ</div></div>
+      
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div style="background:#fff;" id="how">
+  <div class="section">
+    <div class="reveal">
+      <div class="sec-eyebrow" id="how-label">ขั้นตอน</div>
+      <h2 class="sec-title" id="how-title">สั่งปล่อยปลาง่ายๆ<br>ใน 4 ขั้นตอน</h2>
+      <p class="sec-desc" id="how-desc">ทำบุญได้จากทุกที่ในโลก ผ่านมือถือเพียงเครื่องเดียว</p>
+    </div>
+    <div class="how-track reveal">
+      <div class="how-step"><div class="step-bubble">1</div><div class="step-icon">📞</div><div class="step-title" id="p1">ติดต่อร้าน</div><div class="step-desc" id="p1d">โทรหรือ Line มาที่ 063-125-5545 หรือ 091-010-9620 ได้เลย</div></div>
+      <div class="how-step"><div class="step-bubble">2</div><div class="step-icon">🐟</div><div class="step-title" id="p2">เลือกแพ็กเกจ</div><div class="step-desc" id="p2d">แจ้งชนิดปลา จำนวน และวันที่ต้องการให้ปล่อย</div></div>
+      <div class="how-step"><div class="step-bubble">3</div><div class="step-icon">💳</div><div class="step-title" id="p3">ชำระเงิน</div><div class="step-desc" id="p3d">โอนผ่านธนาคาร หรือพร้อมเพย์ สะดวก รวดเร็ว ปลอดภัย</div></div>
+      <div class="how-step"><div class="step-bubble">4</div><div class="step-icon">🙏</div><div class="step-title" id="p4">รับบุญ</div><div class="step-desc" id="p4d">เราปล่อยปลาและส่งภาพ + คลิปยืนยันให้ทาง Line ทันที</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ONLINE SERVICE -->
+<div class="online-wrap">
+  <div class="online-inner">
+    <div class="online-text reveal">
+      <div class="sec-eyebrow" id="online-label">ฝากปล่อยออนไลน์</div>
+      <h2 class="sec-title" id="online-title">ทำบุญได้จากทุกที่<br>ในโลกผ่าน Line</h2>
+      <p class="sec-desc" id="online-desc">ไม่ต้องเดินทาง ไม่ต้องรู้จักแม่น้ำ เราดูแลทุกอย่างแทนคุณ พร้อมส่งหลักฐานยืนยัน</p>
+      <div class="online-steps">
+        <div class="online-step"><div class="online-num">1</div><div class="online-step-text" id="os1">แจ้งชนิดปลาและจำนวนที่ต้องการปล่อยผ่าน Line</div></div>
+        <div class="online-step"><div class="online-num">2</div><div class="online-step-text" id="os2">โอนชำระเงินผ่านพร้อมเพย์หรือธนาคาร</div></div>
+        <div class="online-step"><div class="online-num">3</div><div class="online-step-text" id="os3">รับภาพและวิดีโอยืนยันการปล่อยปลาทาง Line ทันที</div></div>
+      </div>
+      <div style="margin-top:28px;">
+        <button class="btn-gold" onclick="openPopup()"><span id="online-cta">🐟 สั่งปล่อยออนไลน์เลย</span></button>
+      </div>
+    </div>
+    <!-- Phone mockup -->
+    <div class="phone-mock reveal reveal-delay-2">
+      <div class="phone-notch"></div>
+      <div class="line-header">
+        <span style="font-size:24px;">💬</span>
+        <div><div style="color:#fff;font-size:13px;font-weight:700;">ร้านเต็ง ปลาปล่อย</div><div style="color:rgba(255,255,255,0.4);font-size:11px;">Line Official</div></div>
+      </div>
+      <div class="chat-msgs">
+        <div class="msg msg-left" id="chat1">สวัสดีครับ ต้องการปล่อยปลาไหม?</div>
+        <div class="msg msg-right" id="chat2">อยากฝากปล่อยปลาทับทิม 50 ตัวครับ</div>
+        <div class="msg msg-left" id="chat3">รับเลยครับ ราคา XXX บาท<br>โอนได้เลยครับ 🙏</div>
+        <div class="msg msg-right" id="chat4">โอนแล้วนะครับ</div>
+        <div class="chat-media" id="chat5">📸 ส่งภาพ + วิดีโอยืนยัน<br><span style="font-size:20px;">🐟🐟🐟</span><br>ปล่อยแล้วครับ สาธุ 🙏</div>
+        <div style="color:rgba(255,255,255,0.3);font-size:11px;text-align:right;margin-top:4px;" id="chat-time">✓✓ ส่งแล้ว</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div class="gal-outer" id="gallery">
+  <div class="gal-inner">
+    <div class="reveal">
+      <div class="sec-eyebrow" id="gal-label">ภาพกิจกรรม</div>
+      <h2 class="sec-title" id="gal-title">บรรยากาศพิธีปล่อยปลา</h2>
+      <p class="sec-desc" id="gal-desc">ภาพจริงจากพิธีปล่อยปลาของร้านเต็ง ริมแม่น้ำ พร้อมพระสงฆ์สวดมนต์</p>
+    </div>
+    <div class="gal-mosaic reveal">
+      <div class="gal-item" style="grid-column:1/2;grid-row:1/3;">
+        <img src="3.png" alt="พระสงฆ์กับถังปลาริมแม่น้ำ" loading="lazy">
+        <div class="gal-overlay"><div class="gal-overlay-text" id="g1">พระสงฆ์ประกอบพิธี</div></div>
+      </div>
+      <div class="gal-item"><img src="4.png" alt="สถานที่ปล่อยปลา" loading="lazy"><div class="gal-overlay"><div class="gal-overlay-text" id="g2">สถานที่ปล่อยปลา</div></div></div>
+      <div class="gal-item"><img src="5.png" alt="ทีมงานร้านเต็ง" loading="lazy"><div class="gal-overlay"><div class="gal-overlay-text" id="g3">ทีมงานร้านเต็ง</div></div></div>
+      <div class="gal-item"><img src="6.png" alt="พิธีสวดมนต์" loading="lazy"><div class="gal-overlay"><div class="gal-overlay-text" id="g4">พิธีสวดมนต์</div></div></div>
+      <div class="gal-item"><img src="7.png" alt="เตรียมปล่อย" loading="lazy"><div class="gal-overlay"><div class="gal-overlay-text" id="g5">เตรียมพร้อมปล่อย</div></div></div>
+      <div class="gal-item"><img src="8.png" alt="บรรยากาศริมแม่น้ำ" loading="lazy"><div class="gal-overlay"><div class="gal-overlay-text" id="g6">บรรยากาศริมแม่น้ำ</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- OWNER -->
+<div class="owner-section">
+  <div class="owner-inner">
+    <div class="reveal" style="margin-bottom:36px;">
+      <div class="sec-eyebrow" id="about-label">เกี่ยวกับร้าน</div>
+      <h2 class="sec-title" id="about-title">ร้านเต็ง ปลาปล่อย</h2>
+    </div>
+    <div class="owner-card reveal">
+      <div class="owner-img-wrap">
+        <img src="2.png" alt="ร้านเต็ง ปลาปล่อย">
+        <div class="owner-img-overlay"></div>
+      </div>
+      <div class="owner-body">
+        <div class="owner-badge">🐟 ร้านปลาปล่อยคุณภาพ</div>
+        <div class="owner-name" id="own-name">ร้านเต็ง ปลาปล่อย</div>
+        <div class="owner-role" id="own-role">บริการขายปลาปล่อยและจัดส่งทั่วประเทศ</div>
+        <p class="owner-text" id="own-desc">ขอเป็นสะพานบุญส่งต่อปลาหน้าเขียง ด้วยประสบการณ์ยาวนาน เราพร้อมดูแลทุกขั้นตอนด้วยความใส่ใจ ตั้งแต่การเลือกปลาคุณภาพดี ไปจนถึงการปล่อยในแหล่งน้ำธรรมชาติจริง พร้อมส่งหลักฐานให้ท่านทุกครั้ง</p>
+        
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div style="background:var(--bg2);" id="contact">
+  <div class="section">
+    <div class="reveal">
+      <div class="sec-eyebrow" id="con-label">ติดต่อ</div>
+      <h2 class="sec-title" id="con-title">ติดต่อร้านเต็ง</h2>
+      <p class="sec-desc" id="con-desc">พร้อมให้บริการและตอบคำถามทุกวัน</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-card reveal">
+        <div class="contact-head">
+          <div class="contact-head-badge">🐟 ร้านเต็ง ปลาปล่อย</div>
+          <div class="contact-head-title" id="ch-title">ช่องทางติดต่อ</div>
+          <div class="contact-head-sub" id="ch-sub">เปิดทุกวัน 05:30–18:00 น.</div>
+        </div>
+        <div class="crows">
+          <div class="crow">
+            <div class="crow-icon">📞</div>
+            <div class="crow-label" id="cl1">โทรศัพท์</div>
+            <div class="crow-val">
+              <a href="tel:0631255545" class="phone-link" title="กดเพื่อโทร">📲 063-125-5545</a>
+            </div>
+          </div>
+          <div class="crow">
+            <div class="crow-icon">📞</div>
+            <div class="crow-label" id="cl2">โทรศัพท์ 2</div>
+            <div class="crow-val">
+              <a href="tel:0910109620" class="phone-link" title="กดเพื่อโทร">📲 091-010-9620</a>
+            </div>
+          </div>
+          <div class="crow">
+            <div class="crow-icon">💬</div>
+            <div class="crow-label">Line ID</div>
+            <div class="crow-val" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="https://line.me/ti/p/~0631255545" target="_blank" class="line-link" title="เปิด Line">💚 0631255545</a>
+              <a href="https://line.me/ti/p/~0910109620" target="_blank" class="line-link" title="เปิด Line">💚 0910109620</a>
+            </div>
+          </div>
+          <div class="crow">
+            <div class="crow-icon">📍</div>
+            <div class="crow-label" id="cl3">ที่ตั้ง</div>
+            <div class="crow-val" id="loc-val">กรุงเทพมหานคร ประเทศไทย</div>
+          </div>
+          <div class="crow">
+            <div class="crow-icon">🕐</div>
+            <div class="crow-label" id="cl4">เวลา</div>
+            <div class="crow-val" id="hours-val">ทุกวัน 05:30–18:00 น.</div>
+          </div>
+        </div>
+        <!-- Quick action buttons -->
+        <div class="contact-actions">
+          <div style="font-size:13px;font-weight:700;color:var(--jade);margin-bottom:10px;">📲 โทรหาเราเลย</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="tel:0631255545" class="call-btn call-btn-green">📞 063-125-5545</a>
+            <a href="tel:0910109620" class="call-btn call-btn-green">📞 091-010-9620</a>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#06C755;margin-top:14px;margin-bottom:10px;">💬 เพิ่มเพื่อนใน Line</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="https://line.me/ti/p/~0631255545" target="_blank" class="call-btn call-btn-line">💚 Line: 0631255545</a>
+            <a href="https://line.me/ti/p/~0910109620" target="_blank" class="call-btn call-btn-line">💚 Line: 0910109620</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- LINE CARD -->
+      <div class="line-card reveal reveal-delay-2">
+        <div class="line-logo">💚</div>
+        <div class="line-title" id="line-title">ติดต่อผ่าน Line</div>
+        <p class="line-sub" id="line-sub">เพิ่มเพื่อนใน Line เพื่อสั่งปล่อยปลา ฝากปล่อยออนไลน์ และรับหลักฐานภาพ + คลิป</p>
+        <div class="line-ids">
+          <div class="line-id-row">
+            <span>ID: 0631255545</span>
+            <button class="line-copy-btn" onclick="copyText('0631255545')">📋 คัดลอก</button>
+          </div>
+          <div class="line-id-row">
+            <span>ID: 0910109620</span>
+            <button class="line-copy-btn" onclick="copyText('0910109620')">📋 คัดลอก</button>
+          </div>
+        </div>
+        <div class="line-btns">
+          <a href="https://line.me/ti/p/~0631255545" target="_blank" class="line-btn-main" id="line-cta">💬 เพิ่มเพื่อน (เบอร์ 1)</a>
+          <a href="https://line.me/ti/p/~0910109620" target="_blank" class="line-btn-main" style="background:rgba(255,255,255,0.85);color:#07713B;">💬 เพิ่มเพื่อน (เบอร์ 2)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-anim" style="width:40px;height:40px;font-size:20px;">🐟</div>
+          <div><div class="logo-text" id="ft-name">ร้านเต็ง ปลาปล่อย</div><div class="logo-sub">Bangkok · Thailand</div></div>
+        </div>
+        <p class="footer-brand-desc" id="ft-desc">ขอเป็นสะพานบุญส่งต่อปลาหน้าเขียง บริการปล่อยปลาครบวงจร จัดส่งทั่วประเทศ ฝากปล่อยออนไลน์ได้จากทุกที่</p>
+      </div>
+      <div>
+        <div class="footer-col-title" id="ft-col1">บริการ</div>
+        <a class="footer-link" id="ftl1">ขายปลาปล่อย</a>
+        <a class="footer-link" id="ftl2">จัดส่งทั่วประเทศ</a>
+        <a class="footer-link" id="ftl3">ฝากปล่อยออนไลน์</a>
+        <a class="footer-link" id="ftl4">พิธีสวดมนต์</a>
+      </div>
+      <div>
+        <div class="footer-col-title" id="ft-col2">ติดต่อ</div>
+        <a class="footer-link" href="tel:0631255545">📞 063-125-5545</a>
+        <a class="footer-link" href="tel:0910109620">📞 091-010-9620</a>
+        <a class="footer-link" href="https://line.me/ti/p/~0631255545" target="_blank">💬 Line: 0631255545</a>
+        <a class="footer-link" id="ft-hours">🕐 เปิดทุกวัน 05:30–18:00</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div id="ft-copy">© 2024 ร้านเต็ง ปลาปล่อย · Bangkok, Thailand</div>
+      <div id="ft-tagline">ขอเป็นสะพานบุญส่งต่อปลาหน้าเขียง 🐟</div>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popup" onclick="if(event.target===this)closePopup()">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <div class="popup-title" id="pop-title">🐟 จองปล่อยปลา</div>
+    <div class="popup-sub" id="pop-sub">กรอกข้อมูลด้านล่าง เราจะติดต่อกลับโดยเร็ว</div>
+    <div style="margin-bottom:12px;">
+      <div style="font-size:13px;font-weight:700;color:var(--jade);margin-bottom:8px;" id="pop-fish-label">เลือกชนิดปลา</div>
+      <div class="popup-fish-types">
+        <button class="fish-type-btn sel" onclick="toggleFish(this)">🐟 ปลาทับทิม</button>
+        <button class="fish-type-btn" onclick="toggleFish(this)">🐠 ปลาตะเพียน</button>
+        <button class="fish-type-btn" onclick="toggleFish(this)">🐡 ปลานิล</button>
+        <button class="fish-type-btn" onclick="toggleFish(this)">🦈 ปลาสวาย</button>
+        <button class="fish-type-btn" onclick="toggleFish(this)">🐬 ปลาบึก</button>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label id="pop-qty">จำนวนปลา</label><input type="number" placeholder="เช่น 50" min="1" id="qty-input"></div>
+      <div class="form-group"><label id="pop-date">วันที่ปล่อย</label><input type="date" id="date-input"></div>
+    </div>
+    <div class="form-group"><label id="pop-name">ชื่อ-นามสกุล</label><input type="text" placeholder="ชื่อผู้ทำบุญ" id="name-input"></div>
+    <div class="form-group"><label id="pop-phone">เบอร์โทรศัพท์</label><input type="tel" placeholder="08X-XXX-XXXX" id="phone-input"></div>
+    <div class="form-group"><label id="pop-note">หมายเหตุ / อธิษฐาน</label><textarea placeholder="ต้องการอธิษฐานหรือมีข้อความพิเศษ..." id="note-input"></textarea></div>
+    <button class="btn-submit" onclick="submitBooking()"><span id="pop-submit">🐟 ส่งคำขอจอง</span></button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FAB -->
+<div class="fab">
+  <div class="fab-items" id="fab-items">
+    <button class="fab-item" onclick="openPopup()"><span>🐟</span><span id="fab1">จองปล่อยปลา</span></button>
+    <a href="https://line.me/ti/p/~0631255545" target="_blank" class="fab-item"><span>💬</span><span id="fab2">เปิด Line</span></a>
+    <a href="tel:0631255545" class="fab-item"><span>📞</span><span id="fab3">โทรหาเรา</span></a>
+  </div>
+  <button class="fab-main" onclick="toggleFab()" id="fab-main">🐟</button>
+</div>
+
+<script>
+// ─── COUNTERS ───
+function animateCounter(el,target,suffix,delay){
+  setTimeout(()=>{
+    let start=0;const dur=1800;const step=1000/60;const inc=target/(dur/step);
+    const t=setInterval(()=>{
+      start+=inc;if(start>=target){start=target;clearInterval(t);}
+      el.textContent=Math.floor(start).toLocaleString()+(suffix||'');
+    },step);
+  },delay);
+}
+function checkCounters(){
+  const s=document.querySelector('.stats-strip');if(!s)return;
+  const r=s.getBoundingClientRect();
+  if(r.top<window.innerHeight&&!s._c){
+    s._c=true;
+    animateCounter(document.getElementById('counter1'),5000,'+',0);
+    animateCounter(document.getElementById('counter2'),77,'',200);
+    animateCounter(document.getElementById('counter3'),100000,'+',400);
+    animateCounter(document.getElementById('counter4'),5,'+',600);
+  }
+}
+
+// ─── REVEAL ───
+function checkReveal(){
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>{
+    if(el.getBoundingClientRect().top<window.innerHeight-60)el.classList.add('visible');
+  });
+  checkCounters();
+}
+window.addEventListener('scroll',checkReveal,{passive:true});
+checkReveal();
+
+// ─── SVC CARD MOUSE GLOW ───
+document.querySelectorAll('.svc-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+
+// ─── POPUP ───
+function openPopup(){
+  document.getElementById('popup').classList.add('open');
+  document.body.style.overflow='hidden';
+  const d=new Date();d.setDate(d.getDate()+1);
+  document.getElementById('date-input').value=d.toISOString().split('T')[0];
+}
+function closePopup(){
+  document.getElementById('popup').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePopup();});
+function toggleFish(btn){btn.classList.toggle('sel');}
+function submitBooking(){
+  const name=document.getElementById('name-input').value.trim();
+  const phone=document.getElementById('phone-input').value.trim();
+  const qty=document.getElementById('qty-input').value;
+  if(!name||!phone||!qty){showToast('⚠️ กรุณากรอกข้อมูลให้ครบถ้วน');return;}
+  closePopup();showToast('✅ ส่งคำขอแล้ว เราจะติดต่อกลับภายใน 30 นาที');
+}
+
+// ─── TOAST ───
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// ─── COPY ───
+function copyText(txt){
+  navigator.clipboard.writeText(txt).then(()=>showToast('📋 คัดลอกแล้ว: '+txt));
+}
+
+// ─── FAB ───
+let fabOpen=false;
+function toggleFab(){
+  fabOpen=!fabOpen;
+  document.getElementById('fab-items').classList.toggle('show',fabOpen);
+  document.getElementById('fab-main').style.transform=fabOpen?'rotate(45deg) scale(1.1)':'';
+  document.getElementById('fab-main').style.background=fabOpen?'linear-gradient(135deg,#E8921F,#C97A1A)':'linear-gradient(135deg,var(--amber3),var(--amber2))';
+}
+document.addEventListener('click',e=>{
+  if(fabOpen&&!e.target.closest('.fab')){fabOpen=false;document.getElementById('fab-items').classList.remove('show');document.getElementById('fab-main').style.transform='';document.getElementById('fab-main').style.background='';}
+});
+
+// ─── LANG ───
+const T={
+  th:{
+    logoName:'ร้านเต็ง ปลาปล่อย',logoSub:'Bangkok · Thailand',
+    heroBadge:'🙏 ทำบุญ · ปล่อยปลา · ออนไลน์',heroSub:'ขอเป็นสะพานบุญส่งต่อปลาหน้าเขียง',
+    heroTagline:'บริการจัดส่งทั่วประเทศ · ฝากปล่อยออนไลน์ · มีพระสงฆ์สวดมนต์',
+    cta1:'🐟 จองปล่อยปลาเลย',cta2:'📱 ฝากปล่อยออนไลน์',scrollHint:'เลื่อนดูเพิ่มเติม',
+    stat1:'ครั้งที่ให้บริการ',stat2:'จังหวัดที่ส่งได้',stat3:'ปลาที่ได้รับการปล่อย',stat4:'ปีที่ให้บริการ',
+    svcLabel:'บริการของเรา',svcTitle:'ทุกสิ่งที่คุณต้องการ เพื่อการทำบุญปล่อยปลา',
+    svcDesc:'บริการครบวงจร ส่งถึงมือ มีหลักฐานยืนยัน ทำบุญได้จากทุกที่ในโลก',
+    s1:'ขายปลาปล่อย',s1d:'ปลาสดใหม่ คัดเกรดพิเศษ มีชีวิตสมบูรณ์ พร้อมปล่อยในแม่น้ำ',stag1:'หลากหลายสายพันธุ์',
+    s2:'จัดส่งทั่วประเทศ',s2d:'บรรจุพิเศษรักษาชีวิตปลา ส่งได้ทุกจังหวัดทั่วไทย ปลอดภัย 100%',stag2:'ฟรีค่าจัดส่ง',
+    s3:'ฝากปล่อยออนไลน์',s3d:'ไม่ต้องเดินทาง ให้เราปล่อยแทน รับภาพ + คลิปวิดีโอทันที',stag3:'ทำบุญได้ทั่วโลก',
+    s4:'พิธีสวดมนต์',s4d:'นิมนต์พระสงฆ์สวดมนต์อวยพร เพิ่มบุญกุศลในทุกพิธีปล่อยปลา',stag4:'ครบพิธีกรรม',
+    featLabel:'ทำไมต้องเลือกเรา',featTitle:'จุดเด่นที่ทำให้เราแตกต่าง',featDesc:'ไว้วางใจได้ บริการครบ พร้อมดูแลทุกขั้นตอนด้วยความซื่อสัตย์',
+    f1:'ส่งทั่วไทย 77 จังหวัด',f1d:'ครอบคลุมทุกจังหวัด บรรจุพิเศษให้ปลามีชีวิตถึงปลายทาง',
+    f2:'มีหลักฐานทุกครั้ง',f2d:'ส่งภาพและคลิปวิดีโอยืนยันการปล่อยผ่าน Line ทันที ไม่ต้องลุ้น',
+    f3:'แม่น้ำแหล่งน้ำจริง',f3d:'ปล่อยในแหล่งน้ำธรรมชาติ ไม่ใช่บ่อเทียม ปลาได้อยู่ในธรรมชาติจริง',
+    f4:'เปิดทุกวัน ไม่มีวันหยุด',f4d:'05:30–18:00 พร้อมให้บริการ 365 วัน รวมวันหยุดราชการ',
+    f5:'ประสบการณ์สูง',f5d:'ให้บริการมาหลายปี ลูกค้าไว้วางใจมากกว่าหลายพันคน',
+    f6:'ราคาเป็นธรรม',f6d:'ราคาชัดเจน โปร่งใส ไม่มีค่าใช้จ่ายแอบแฝง',
+    howLabel:'ขั้นตอน',howTitle:'สั่งปล่อยปลาง่ายๆ ใน 4 ขั้นตอน',howDesc:'ทำบุญได้จากทุกที่ในโลก ผ่านมือถือเพียงเครื่องเดียว',
+    p1:'ติดต่อร้าน',p1d:'โทรหรือ Line มาที่ 063-125-5545 หรือ 091-010-9620 ได้เลย',
+    p2:'เลือกแพ็กเกจ',p2d:'แจ้งชนิดปลา จำนวน และวันที่ต้องการให้ปล่อย',
+    p3:'ชำระเงิน',p3d:'โอนผ่านธนาคาร หรือพร้อมเพย์ สะดวก รวดเร็ว ปลอดภัย',
+    p4:'รับบุญ',p4d:'เราปล่อยปลาและส่งภาพ + คลิปยืนยันให้ทาง Line ทันที',
+    onlineLabel:'ฝากปล่อยออนไลน์',onlineTitle:'ทำบุญได้จากทุกที่ ในโลกผ่าน Line',
+    onlineDesc:'ไม่ต้องเดินทาง ไม่ต้องรู้จักแม่น้ำ เราดูแลทุกอย่างแทนคุณ พร้อมส่งหลักฐานยืนยัน',
+    os1:'แจ้งชนิดปลาและจำนวนที่ต้องการปล่อยผ่าน Line',os2:'โอนชำระเงินผ่านพร้อมเพย์หรือธนาคาร',os3:'รับภาพและวิดีโอยืนยันการปล่อยปลาทาง Line ทันที',
+    onlineCta:'🐟 สั่งปล่อยออนไลน์เลย',chat1:'สวัสดีครับ ต้องการปล่อยปลาไหม?',chat2:'อยากฝากปล่อยปลาทับทิม 50 ตัวครับ',
+    chat3:'รับเลยครับ ราคา XXX บาท\nโอนได้เลยครับ 🙏',chat4:'โอนแล้วนะครับ',chat5:'📸 ส่งภาพ + วิดีโอยืนยัน\n🐟🐟🐟\nปล่อยแล้วครับ สาธุ 🙏',chatTime:'✓✓ ส่งแล้ว',
+    galLabel:'ภาพกิจกรรม',galTitle:'บรรยากาศพิธีปล่อยปลา',galDesc:'ภาพจริงจากพิธีปล่อยปลาของร้านเต็ง ริมแม่น้ำ พร้อมพระสงฆ์สวดมนต์',
+    g1:'พระสงฆ์ประกอบพิธี',g2:'สถานที่ปล่อยปลา',g3:'ทีมงานร้านเต็ง',g4:'พิธีสวดมนต์',g5:'เตรียมพร้อมปล่อย',g6:'บรรยากาศริมแม่น้ำ',
+    aboutLabel:'เกี่ยวกับร้าน',aboutTitle:'ร้านเต็ง ปลาปล่อย',ownName:'ร้านเต็ง ปลาปล่อย',ownRole:'บริการขายปลาปล่อยและจัดส่งทั่วประเทศ',
+    ownDesc:'ขอเป็นสะพานบุญส่งต่อปลาหน้าเขียง ด้วยประสบการณ์ยาวนาน เราพร้อมดูแลทุกขั้นตอนด้วยความใส่ใจ ตั้งแต่การเลือกปลาคุณภาพดี ไปจนถึงการปล่อยในแหล่งน้ำธรรมชาติจริง พร้อมส่งหลักฐานให้ท่านทุกครั้ง',
+    osL1:'ครั้งที่ปล่อย',osL2:'จังหวัดที่ส่ง',osL3:'ปลาที่ปล่อย',
+    conLabel:'ติดต่อ',conTitle:'ติดต่อร้านเต็ง',conDesc:'พร้อมให้บริการและตอบคำถามทุกวัน',
+    chTitle:'ช่องทางติดต่อ',chSub:'เปิดทุกวัน 05:30–18:00 น.',cl1:'โทรศัพท์',cl2:'โทรศัพท์ 2',cl3:'ที่ตั้ง',cl4:'เวลา',
+    locVal:'กรุงเทพมหานคร ประเทศไทย',hoursVal:'ทุกวัน 05:30–18:00 น.',
+    lineTitle:'ติดต่อผ่าน Line',lineSub:'เพิ่มเพื่อนใน Line เพื่อสั่งปล่อยปลา ฝากปล่อยออนไลน์ และรับหลักฐานภาพ + คลิป',
+    lineCta:'💬 เพิ่มเพื่อน (เบอร์ 1)',ftName:'ร้านเต็ง ปลาปล่อย',ftDesc:'ขอเป็นสะพานบุญส่งต่อปลาหน้าเขียง บริการปล่อยปลาครบวงจร จัดส่งทั่วประเทศ ฝากปล่อยออนไลน์ได้จากทุกที่',
+    ftCol1:'บริการ',ftCol2:'ติดต่อ',ftl1:'ขายปลาปล่อย',ftl2:'จัดส่งทั่วประเทศ',ftl3:'ฝากปล่อยออนไลน์',ftl4:'พิธีสวดมนต์',
+    ftHours:'🕐 เปิดทุกวัน 05:30–18:00',ftCopy:'© 2024 ร้านเต็ง ปลาปล่อย · Bangkok, Thailand',ftTagline:'ขอเป็นสะพานบุญส่งต่อปลาหน้าเขียง 🐟',
+    popTitle:'🐟 จองปล่อยปลา',popSub:'กรอกข้อมูลด้านล่าง เราจะติดต่อกลับโดยเร็ว',popFishLabel:'เลือกชนิดปลา',
+    popQty:'จำนวนปลา',popDate:'วันที่ปล่อย',popName:'ชื่อ-นามสกุล',popPhone:'เบอร์โทรศัพท์',popNote:'หมายเหตุ / อธิษฐาน',popSubmit:'🐟 ส่งคำขอจอง',
+    fab1:'จองปล่อยปลา',fab2:'เปิด Line',fab3:'โทรหาเรา',n1:'บริการ',n2:'วิธีสั่ง',n3:'ภาพกิจกรรม',n4:'ติดต่อ',
+    tk1:'เปิดทุกวัน 05:30–18:00',tk2:'📞 063-125-5545 / 091-010-9620',tk3:'🚚 จัดส่งทั่วประเทศ',tk4:'📸 มีภาพและคลิปยืนยันทุกครั้ง',tk5:'🙏 มีพระสงฆ์สวดมนต์อวยพรในพิธี'
+  },
+  en:{
+    logoName:'Teng Fish Release',logoSub:'Bangkok · Thailand',heroBadge:'🙏 Merit Making · Fish Release · Online',
+    heroSub:'A bridge of merit — connecting you to the fish',heroTagline:'Nationwide delivery · Online proxy release · Monks chanting blessings',
+    cta1:'🐟 Book a Release',cta2:'📱 Online Release',scrollHint:'Scroll for more',
+    stat1:'Releases completed',stat2:'Provinces served',stat3:'Fish released',stat4:'Years of service',
+    svcLabel:'Our Services',svcTitle:'Everything you need for merit-making fish release',svcDesc:'Full-service, delivered, with photo proof — make merit from anywhere in the world',
+    s1:'Fish for Release',s1d:'Fresh, top-grade, healthy fish ready for natural waterway release',stag1:'Many species',
+    s2:'Nationwide Delivery',s2d:'Special packing keeps fish alive during transit, to every province',stag2:'Free shipping',
+    s3:'Online Proxy Release',s3d:'We release on your behalf and send photos & video instantly',stag3:'Merit from anywhere',
+    s4:'Buddhist Ceremony',s4d:'Monks invited to chant blessings, adding merit to every ceremony',stag4:'Full ceremony',
+    featLabel:'Why Choose Us',featTitle:'What makes us different',featDesc:'Trusted, full-service, caring every step of the way',
+    f1:'Nationwide — 77 Provinces',f1d:'Coverage everywhere, special packing keeps fish alive on arrival',
+    f2:'Photo Proof Every Time',f2d:'Photos & video sent via Line immediately after every release',
+    f3:'Real Natural Waterways',f3d:'Fish released in natural rivers — not artificial ponds',
+    f4:'Open Every Day',f4d:'05:30–18:00, 365 days a year including public holidays',
+    f5:'Years of Experience',f5d:'Thousands of satisfied customers across Thailand',
+    f6:'Fair Pricing',f6d:'Clear, transparent pricing — always quoted before order',
+    howLabel:'How It Works',howTitle:'4 simple steps to release fish',howDesc:'Make merit from anywhere using just your phone',
+    p1:'Contact Us',p1d:'Call or Line 063-125-5545 / 091-010-9620',p2:'Choose Package',p2d:'Tell us fish type, quantity, and release date',
+    p3:'Pay',p3d:'Transfer via bank or PromptPay — fast and secure',p4:'Receive Merit',p4d:'We release and send photos + video via Line immediately',
+    onlineLabel:'Online Release',onlineTitle:'Make merit from anywhere via Line',onlineDesc:'No travel needed — we handle everything and send you proof',
+    os1:'Tell us fish type and quantity via Line',os2:'Transfer payment via PromptPay or bank',os3:'Receive photos & video proof via Line immediately',
+    onlineCta:'🐟 Order Online Release',chat1:'Hello! Would you like to release fish?',chat2:"I'd like to release 50 red tilapia",
+    chat3:'Sure! Price is XXX THB\nTransfer now 🙏',chat4:'Payment sent!',chat5:'📸 Photos + Video proof\n🐟🐟🐟\nReleased! Blessings 🙏',chatTime:'✓✓ Delivered',
+    galLabel:'Gallery',galTitle:'Fish Release Ceremonies',galDesc:'Real moments from our merit-making ceremonies at the river',
+    g1:'Monks conducting ceremony',g2:'Release location',g3:'Our team',g4:'Chanting ceremony',g5:'Ready to release',g6:'Riverside',
+    aboutLabel:'About Us',aboutTitle:'Teng Fish Release',ownName:'Teng Fish Release',ownRole:'Fish release & nationwide delivery service',
+    ownDesc:'A bridge of merit connecting you to fish that need releasing. With years of experience, we handle every step with care — from selecting quality fish to releasing them in real natural waters, with proof every time.',
+    osL1:'Releases done',osL2:'Provinces served',osL3:'Fish released',
+    conLabel:'Contact',conTitle:'Get in Touch',conDesc:'Ready to help and answer every question, every day',
+    chTitle:'Contact Us',chSub:'Open daily 05:30–18:00',cl1:'Phone',cl2:'Phone 2',cl3:'Location',cl4:'Hours',
+    locVal:'Bangkok, Thailand',hoursVal:'Daily 05:30–18:00',
+    lineTitle:'Contact via Line',lineSub:'Add us on Line to order fish releases and receive photo & video proof',
+    lineCta:'💬 Add Friend (No.1)',ftName:'Teng Fish Release',ftDesc:'A bridge of merit. Full-service, nationwide delivery, online proxy releases worldwide.',
+    ftCol1:'Services',ftCol2:'Contact',ftl1:'Fish for Release',ftl2:'Nationwide Delivery',ftl3:'Online Release',ftl4:'Buddhist Ceremony',
+    ftHours:'🕐 Open daily 05:30–18:00',ftCopy:'© 2024 Teng Fish Release · Bangkok, Thailand',ftTagline:'A bridge of merit for fish that need releasing 🐟',
+    popTitle:'🐟 Book a Release',popSub:"Fill in details below and we'll contact you shortly",popFishLabel:'Select fish type',
+    popQty:'Quantity',popDate:'Release date',popName:'Your name',popPhone:'Phone number',popNote:'Notes / Intention',popSubmit:'🐟 Submit Booking',
+    fab1:'Book a Release',fab2:'Open Line',fab3:'Call Us',n1:'Services',n2:'How It Works',n3:'Gallery',n4:'Contact',
+    tk1:'Open daily 05:30–18:00',tk2:'📞 063-125-5545 / 091-010-9620',tk3:'🚚 Nationwide delivery',tk4:'📸 Photo & video proof every time',tk5:'🙏 Monks chanting at every ceremony'
+  },
+  zh:{
+    logoName:'丰放生鱼店',logoSub:'泰国曼谷',heroBadge:'🙏 积功德 · 放生鱼 · 在线服务',
+    heroSub:'愿为功德之桥，代您放生积善',heroTagline:'全国配送服务 · 线上代放生 · 僧侣诵经祈福',
+    cta1:'🐟 立即预约放生',cta2:'📱 线上代放生',scrollHint:'向下滚动查看更多',
+    stat1:'服务次数',stat2:'可配送省份',stat3:'放生鱼数',stat4:'服务年限',
+    svcLabel:'我们的服务',svcTitle:'您所需的一切 助您放生积功德',svcDesc:'一站式全方位服务，送货上门，提供证明，在世界任何地方都能积功德',
+    s1:'放生鱼销售',s1d:'新鲜优质健康的鱼，随时可在天然水域放生',stag1:'多品种可选',
+    s2:'全国配送',s2d:'特殊包装确保鱼在运输途中存活，可配送至全国各省',stag2:'免费配送',
+    s3:'线上代放生',s3d:'无需亲自前往，我们代为放生，并立即发送照片和视频',stag3:'全球积功德',
+    s4:'佛教仪式',s4d:'邀请僧侣诵经祈福，为每次放生仪式增添功德',stag4:'仪式完整',
+    featLabel:'为什么选择我们',featTitle:'我们的优势所在',featDesc:'值得信赖，服务全面，全程贴心照料',
+    f1:'全国77个省均可配送',f1d:'覆盖全国，特殊包装确保鱼安全到达目的地',
+    f2:'每次均有照片证明',f2d:'放生后立即通过Line发送照片和视频，让您放心',
+    f3:'真实天然水域',f3d:'在天然河流中放生，而非人工水池',
+    f4:'全年无休每天营业',f4d:'05:30–18:00，全年365天，包括法定节假日',
+    f5:'丰富经验',f5d:'服务多年，深受数千名顾客信赖',
+    f6:'价格公道透明',f6d:'价格明确，无隐性费用，下单前告知价格',
+    howLabel:'服务流程',howTitle:'简单四步完成放生',howDesc:'只需一部手机，随时随地在世界任何地方积功德',
+    p1:'联系我们',p1d:'拨打电话或通过Line联系：063-125-5545 / 091-010-9620',
+    p2:'选择套餐',p2d:'告知鱼的种类、数量及您希望的放生日期',
+    p3:'完成付款',p3d:'通过银行转账或PromptPay付款，快捷安全',
+    p4:'接收功德',p4d:'我们放生后立即通过Line发送照片和视频证明',
+    onlineLabel:'线上代放生服务',onlineTitle:'通过Line在世界任何地方积功德',onlineDesc:'无需出行，无需了解河流，我们代劳一切并发送放生证明',
+    os1:'通过Line告知鱼的种类和数量',os2:'通过PromptPay或银行转账付款',os3:'立即通过Line收到放生的照片和视频证明',
+    onlineCta:'🐟 立即线上下单',chat1:'您好！今天需要放生吗？',chat2:'我想请您代放50条罗非鱼',
+    chat3:'没问题！价格为XXX泰铢\n可以转账了 🙏',chat4:'已转账！',chat5:'📸 已发送照片+视频证明\n🐟🐟🐟\n已放生！愿您积善修德 🙏',chatTime:'✓✓ 已送达',
+    galLabel:'活动相册',galTitle:'放生仪式现场',galDesc:'来自我们在河边举行的放生仪式的真实瞬间',
+    g1:'僧侣主持仪式',g2:'放生地点',g3:'我们的团队',g4:'诵经仪式',g5:'准备放生',g6:'河边氛围',
+    aboutLabel:'关于我们',aboutTitle:'丰放生鱼店',ownName:'丰放生鱼店',ownRole:'放生鱼销售与全国配送服务',
+    ownDesc:'愿为功德之桥，代您放生积善。凭借多年经验，我们全程用心照料——从精选优质鱼到在真实的天然水域放生，每次均提供证明。',
+    osL1:'放生次数',osL2:'配送省份',osL3:'放生鱼数',
+    conLabel:'联系我们',conTitle:'联系丰放生鱼店',conDesc:'随时为您提供服务和解答',
+    chTitle:'联系方式',chSub:'每天营业 05:30–18:00',cl1:'电话',cl2:'电话2',cl3:'地址',cl4:'营业时间',
+    locVal:'泰国曼谷',hoursVal:'每天 05:30–18:00',lineTitle:'通过Line联系',lineSub:'添加我们的Line好友，预约放生、线上代放生，并接收照片和视频证明',
+    lineCta:'💬 添加好友（号码1）',ftName:'丰放生鱼店',ftDesc:'愿为功德之桥。一站式放生服务，全国配送，支持全球线上代放生。',
+    ftCol1:'服务',ftCol2:'联系方式',ftl1:'放生鱼销售',ftl2:'全国配送',ftl3:'线上代放生',ftl4:'佛教仪式',
+    ftHours:'🕐 每天营业 05:30–18:00',ftCopy:'© 2024 丰放生鱼店 · 泰国曼谷',ftTagline:'愿为功德之桥，代您放生积善 🐟',
+    popTitle:'🐟 预约放生',popSub:'填写以下信息，我们将尽快与您联系',popFishLabel:'选择鱼的种类',
+    popQty:'数量',popDate:'放生日期',popName:'姓名',popPhone:'电话号码',popNote:'备注 / 心愿',popSubmit:'🐟 提交预约',
+    fab1:'预约放生',fab2:'打开Line',fab3:'致电我们',n1:'服务',n2:'流程',n3:'相册',n4:'联系',
+    tk1:'每天营业 05:30–18:00',tk2:'📞 063-125-5545 / 091-010-9620',tk3:'🚚 全国配送',tk4:'📸 每次提供照片和视频证明',tk5:'🙏 每次仪式均有僧侣诵经祈福'
+  }
+};
+
+const idMap={
+  'logo-name':'logoName','logo-sub':'logoSub','hero-badge':'heroBadge','hero-sub':'heroSub','hero-tagline':'heroTagline',
+  'cta1':'cta1','cta2':'cta2','scroll-hint':'scrollHint',
+  'stat1':'stat1','stat2':'stat2','stat3':'stat3','stat4':'stat4',
+  'svc-label':'svcLabel','svc-title':'svcTitle','svc-desc':'svcDesc',
+  's1':'s1','s1d':'s1d','stag1':'stag1','s2':'s2','s2d':'s2d','stag2':'stag2','s3':'s3','s3d':'s3d','stag3':'stag3','s4':'s4','s4d':'s4d','stag4':'stag4',
+  'feat-label':'featLabel','feat-title':'featTitle','feat-desc':'featDesc',
+  'f1':'f1','f1d':'f1d','f2':'f2','f2d':'f2d','f3':'f3','f3d':'f3d','f4':'f4','f4d':'f4d','f5':'f5','f5d':'f5d','f6':'f6','f6d':'f6d',
+  'how-label':'howLabel','how-title':'howTitle','how-desc':'howDesc',
+  'p1':'p1','p1d':'p1d','p2':'p2','p2d':'p2d','p3':'p3','p3d':'p3d','p4':'p4','p4d':'p4d',
+  'online-label':'onlineLabel','online-title':'onlineTitle','online-desc':'onlineDesc',
+  'os1':'os1','os2':'os2','os3':'os3','online-cta':'onlineCta',
+  'chat1':'chat1','chat2':'chat2','chat3':'chat3','chat4':'chat4','chat5':'chat5','chat-time':'chatTime',
+  'gal-label':'galLabel','gal-title':'galTitle','gal-desc':'galDesc',
+  'g1':'g1','g2':'g2','g3':'g3','g4':'g4','g5':'g5','g6':'g6',
+  'about-label':'aboutLabel','about-title':'aboutTitle','own-name':'ownName','own-role':'ownRole','own-desc':'ownDesc',
+  'os-l1':'osL1','os-l2':'osL2','os-l3':'osL3',
+  'con-label':'conLabel','con-title':'conTitle','con-desc':'conDesc',
+  'ch-title':'chTitle','ch-sub':'chSub','cl1':'cl1','cl2':'cl2','cl3':'cl3','cl4':'cl4',
+  'loc-val':'locVal','hours-val':'hoursVal','line-title':'lineTitle','line-sub':'lineSub','line-cta':'lineCta',
+  'ft-name':'ftName','ft-desc':'ftDesc','ft-col1':'ftCol1','ft-col2':'ftCol2',
+  'ftl1':'ftl1','ftl2':'ftl2','ftl3':'ftl3','ftl4':'ftl4','ft-hours':'ftHours','ft-copy':'ftCopy','ft-tagline':'ftTagline',
+  'pop-title':'popTitle','pop-sub':'popSub','pop-fish-label':'popFishLabel',
+  'pop-qty':'popQty','pop-date':'popDate','pop-name':'popName','pop-phone':'popPhone','pop-note':'popNote','pop-submit':'popSubmit',
+  'fab1':'fab1','fab2':'fab2','fab3':'fab3',
+  'n1':'n1','n2':'n2','n3':'n3','n4':'n4',
+  'tk1':'tk1','tk2':'tk2','tk3':'tk3','tk4':'tk4','tk5':'tk5','tk1b':'tk1','tk2b':'tk2','tk3b':'tk3','tk4b':'tk4','tk5b':'tk5'
+};
+
+function setLang(lang,btn){
+  const t=T[lang];if(!t)return;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  for(const[id,key] of Object.entries(idMap)){
+    const el=document.getElementById(id);
+    if(el&&t[key]!==undefined)el.textContent=t[key];
+  }
+}
+</script>
+</body>
+</html>
